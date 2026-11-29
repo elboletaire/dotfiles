@@ -105,7 +105,19 @@ install_nvm() {
 
 install_ai_agents() {
   curl -fsSL https://claude.ai/install.sh | bash
-  curl -fsSL https://pi.dev/install.sh | sh
+  _retire_managed_pi
+  npm install -g @earendil-works/pi-coding-agent
+}
+
+# pi.dev's installer put a wrapper in ~/.local/bin, ahead of nvm on PATH, which
+# would shadow the npm package. Its releases and node copy are regenerable.
+_retire_managed_pi() {
+  local link=$HOME/.local/bin/pi
+  if [ -L "$link" ] && [[ "$(readlink "$link")" == "$HOME/.pi/agent/bin/pi" ]]; then
+    rm -f "$link" "$HOME/.pi/agent/bin/pi"
+    rm -rf "$HOME/.pi/agent/install" "${XDG_DATA_HOME:-$HOME/.local/share}/pi-node"
+    echo "Removed the pi.dev managed install of Pi"
+  fi
 }
 
 _run_remote_installer() {
