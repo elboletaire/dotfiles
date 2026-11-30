@@ -834,7 +834,7 @@ def drop_retired(d):
 
 # Hooks these dotfiles used to write: agent-deck and aoe hooks (any event) are
 # gone. So is the old upstream contributing SessionStart hook: elboletaire/skills'
-# contributing-rules hook injects the same rules, so keeping both injects them twice.
+# `skill-rules.sh contributing` hook injects the same rules, so both would inject them twice.
 # The gh hygiene marker catches hand-added hooks pointing at the removed ai/hooks script.
 LEGACY_HOOK_MARKERS = ["agent-deck", "AOE_", "# aoe-hooks", "ai/hooks/gh-hygiene.py"]
 # The old contributing hook, with $HOME or the expanded home directory.
