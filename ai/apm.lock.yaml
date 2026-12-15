@@ -8,7 +8,7 @@ dependencies:
   alias: elboletaire-skills
   name: skills
   host: github.com
-  resolved_commit: 8a6b85600450de2197da9dd6cc3ff2c9a8e448f7
+  resolved_commit: 828c25e53296c79e59c4ef71816a255d1874abe7
   resolved_ref: main
   version: 1.0.0
   package_type: skill_bundle
@@ -31,9 +31,13 @@ dependencies:
   - .agents/skills/version
   - .agents/skills/version/LICENSE
   - .agents/skills/version/SKILL.md
+  - .claude/agents/architect.md
+  - .claude/agents/designer.md
   - .claude/agents/integrator.md
   - .claude/agents/reviewer.md
+  - .claude/agents/scout.md
   - .claude/agents/worker.md
+  - .claude/agents/writer.md
   - .claude/hooks/elboletaire-skills/scripts/gh-hygiene.py
   - .claude/hooks/elboletaire-skills/scripts/skill-rules.sh
   - .claude/skills/dream
@@ -68,9 +72,13 @@ dependencies:
     .agents/skills/review/references/github-review.md: sha256:f0535703289cadf9a8dc971afc190ebe6b1a4da8981f13e3d0b29b03209be379
     .agents/skills/version/LICENSE: sha256:cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14
     .agents/skills/version/SKILL.md: sha256:b451d0dc71fd74859968707a594b217e6be48a2d81e65b6e82f131cdd6f3bc84
+    .claude/agents/architect.md: sha256:b0da8cf33a65eb5eea3b2f0f0364c2cb89b70fedebf41737d5aef92a6d043bd8
+    .claude/agents/designer.md: sha256:49cb02129aab341901a00646d898f8fe68fe98ae57d60eb45359e0338828d478
     .claude/agents/integrator.md: sha256:3abe04f0f752563b04208bae3045ce66a1ae37a62e790235345d91f723a8f27f
     .claude/agents/reviewer.md: sha256:2740799f9ad0fe8dc5ce72b8dbc6a83b9b466d2aa55d481471355eb7335016fb
+    .claude/agents/scout.md: sha256:7b647b0e5942445a50053e2302892afcf726cb4189ea756be0cc32cdae5d8983
     .claude/agents/worker.md: sha256:e910574747bb7d6722e4e4bcb4d1768e617707670be4da666478c0eb86354b96
+    .claude/agents/writer.md: sha256:6b614ce018456f8b2f35fb449fe9f4fa9df50920b9de85f6acd738c35475197f
     .claude/hooks/elboletaire-skills/scripts/gh-hygiene.py: sha256:e2ebfe63b0295e1d31648de615bee3e82f0b4bee93390720c9bf93fbd77adcb6
     .claude/hooks/elboletaire-skills/scripts/skill-rules.sh: sha256:1642b7cfbd531254927a87b05e14273cb8acbfe9961a21a6019715c21cd675df
     .claude/skills/dream/LICENSE: sha256:cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14
@@ -86,7 +94,7 @@ dependencies:
     .claude/skills/review/references/github-review.md: sha256:f0535703289cadf9a8dc971afc190ebe6b1a4da8981f13e3d0b29b03209be379
     .claude/skills/version/LICENSE: sha256:cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14
     .claude/skills/version/SKILL.md: sha256:b451d0dc71fd74859968707a594b217e6be48a2d81e65b6e82f131cdd6f3bc84
-  content_hash: sha256:66af8299c82fca831d68aad7d829593ebd832410e8f694139c862af8b22b1e38
+  content_hash: sha256:066460c0f3ee4961479b27fbde08a3e8ef839594e374c114073e84388b634a91
   carried_licenses:
   - path: skills/dream/LICENSE
     source: LICENSE
@@ -1174,6 +1182,24 @@ deployments:
   content_hash: sha256:a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a
 - kind: project-relative
   target: claude
+  value: .claude/agents/architect.md
+  runtime: null
+  scope: user
+  owners:
+  - elboletaire/skills
+  active_owner: elboletaire/skills
+  content_hash: sha256:b0da8cf33a65eb5eea3b2f0f0364c2cb89b70fedebf41737d5aef92a6d043bd8
+- kind: project-relative
+  target: claude
+  value: .claude/agents/designer.md
+  runtime: null
+  scope: user
+  owners:
+  - elboletaire/skills
+  active_owner: elboletaire/skills
+  content_hash: sha256:49cb02129aab341901a00646d898f8fe68fe98ae57d60eb45359e0338828d478
+- kind: project-relative
+  target: claude
   value: .claude/agents/integrator.md
   runtime: null
   scope: user
@@ -1192,6 +1218,15 @@ deployments:
   content_hash: sha256:2740799f9ad0fe8dc5ce72b8dbc6a83b9b466d2aa55d481471355eb7335016fb
 - kind: project-relative
   target: claude
+  value: .claude/agents/scout.md
+  runtime: null
+  scope: user
+  owners:
+  - elboletaire/skills
+  active_owner: elboletaire/skills
+  content_hash: sha256:7b647b0e5942445a50053e2302892afcf726cb4189ea756be0cc32cdae5d8983
+- kind: project-relative
+  target: claude
   value: .claude/agents/worker.md
   runtime: null
   scope: user
@@ -1199,6 +1234,15 @@ deployments:
   - elboletaire/skills
   active_owner: elboletaire/skills
   content_hash: sha256:e910574747bb7d6722e4e4bcb4d1768e617707670be4da666478c0eb86354b96
+- kind: project-relative
+  target: claude
+  value: .claude/agents/writer.md
+  runtime: null
+  scope: user
+  owners:
+  - elboletaire/skills
+  active_owner: elboletaire/skills
+  content_hash: sha256:6b614ce018456f8b2f35fb449fe9f4fa9df50920b9de85f6acd738c35475197f
 - kind: project-relative
   target: claude
   value: .claude/hooks/elboletaire-skills/scripts/gh-hygiene.py
