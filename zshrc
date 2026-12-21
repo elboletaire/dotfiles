@@ -14,6 +14,8 @@ fi
 # stub breaks in agent shell snapshots that lack Prezto's fpath.
 (( $+functions[make] )) && unfunction make
 
+# Prezto's safe-ops makes rm ask every time; cp, mv and ln keep asking.
+alias rm='nocorrect rm'
 alias sudo='sudo -E'
 alias jprobe='ffprobe -v error -print_format json -show_format -show_streams'
 alias ytdl='yt-dlp -f "bestvideo[vcodec^=avc1]+bestaudio[ext=m4a]/best[vcodec^=avc1][ext=mp4]" --merge-output-format mp4'
