@@ -104,6 +104,13 @@ if [ -d "$HOME/.opencode/bin" ]; then
     export PATH="$PATH:$HOME/.opencode/bin"
 fi
 
+# herdr-core CLI: the Mac app bundle, or herdr-core on PATH (Linux)
+if [[ -x "$HOME/.local/share/herdr-core/Herdr Core.app/Contents/MacOS/herdr-core" ]]; then
+  alias hc='"$HOME/.local/share/herdr-core/Herdr Core.app/Contents/MacOS/herdr-core"'
+elif (( $+commands[herdr-core] )); then
+  alias hc=herdr-core
+fi
+
 # Local overrides and secrets (not tracked in git)
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
