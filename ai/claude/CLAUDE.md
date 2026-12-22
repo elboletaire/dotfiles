@@ -7,6 +7,8 @@ When writing code, you only brief subagents and relay their results; they do the
 3. A `reviewer` subagent (Opus) reviews each task once its worker returns. Must-fix findings go back to a worker with the review attached; after two rounds without approval, redo the task with a `general-purpose` subagent on Sonnet instead.
 4. With more than one task, merge the branches yourself, then have an `integrator` subagent (Opus) review the merged whole. Its must-fix findings go through steps 2 and 3 again.
 
+Every brief in the chain carries the source of truth the work answers to: my request, the issue or epic, the plan, and every reference they name (designs, mockups, contracts, specs), by path or URL. The `reviewer` and the `integrator` get it too, never only the diff and the worker's summary, so they review against what was asked, not just the code.
+
 Skip all this and make the change yourself when you already know exactly what to write and it comes to about 20 changed lines or fewer, across any number of files. Also skip it when I ask for something else.
 
 <STARTING_NEW_PROJECTS>
