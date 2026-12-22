@@ -366,6 +366,15 @@ install_herdr_app() {
     echo "WARNING: herdr-app install failed (see above)" >&2
 }
 
+link_hc() {
+  # The app's installer links herdr-core but not hc, and scripts and agents call
+  # hc from shells that never read zshrc.
+  local bin="$HOME/.local/bin"
+  if [[ -x "$bin/herdr-core" && ! -e "$bin/hc" && ! -L "$bin/hc" ]] && ! command -v hc &>/dev/null; then
+    ln -s herdr-core "$bin/hc" && echo "linked $bin/hc -> herdr-core"
+  fi
+}
+
 _herdr_app_outdated() {
   # True when the published herdr-app version differs from the installed one.
   # False when offline, and on macOS while Herdr.app runs: its installer would
@@ -1025,6 +1034,7 @@ do_install() {
   install_apm || return 1   # apm manages skills
   install_herdr             # after install_ai_agents: wires agent-state hooks
   install_herdr_app         # the herdr desktop app; also installs herdr-core if missing
+  link_hc
   install_uv
   git submodule update --init --recursive
   symlink
@@ -1052,6 +1062,7 @@ do_update() {
   install_apm || return 1
   install_herdr update
   install_herdr_app update
+  link_hc
   install_uv
   symlink
   symlink_config
@@ -1075,6 +1086,7 @@ do_update_ai() {
   install_apm || return 1
   install_herdr update
   install_herdr_app update
+  link_hc
   install_uv
   install_rtk update
   symlink_ai || return 1
@@ -1118,6 +1130,7 @@ do_skills_bump() {
 do_herdr() {
   # Repairs herdr's setup without upgrading herdr or herdr-app: config and plugin links.
   install_herdr
+  link_hc
   link_herdr_config
   install_modules
   link_herdr_plugin
