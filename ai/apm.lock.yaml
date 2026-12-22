@@ -450,7 +450,7 @@ dependencies:
   alias: comments
   name: comments
   host: github.com
-  resolved_commit: 5e26676b4569d42b0f17727f4f9f2f365e94b041
+  resolved_commit: b98b68a9e9821f1a6c0159e40f40875b5295ab59
   resolved_ref: main
   version: unknown
   virtual_path: plugins/vocdoni-comments/skills/comments
@@ -481,7 +481,7 @@ dependencies:
   alias: contributing
   name: contributing
   host: github.com
-  resolved_commit: 5e26676b4569d42b0f17727f4f9f2f365e94b041
+  resolved_commit: b98b68a9e9821f1a6c0159e40f40875b5295ab59
   resolved_ref: main
   version: unknown
   virtual_path: plugins/vocdoni-contributing/skills/contributing
@@ -491,15 +491,19 @@ dependencies:
   - .agents/skills/contributing
   - .agents/skills/contributing/LICENSE
   - .agents/skills/contributing/SKILL.md
+  - .agents/skills/contributing/commands.md
   - .claude/skills/contributing
   - .claude/skills/contributing/LICENSE
   - .claude/skills/contributing/SKILL.md
+  - .claude/skills/contributing/commands.md
   deployed_file_hashes:
     .agents/skills/contributing/LICENSE: sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
-    .agents/skills/contributing/SKILL.md: sha256:566641029e6dd0f76b24c1dd1ddbf48bae2d170287107bd727e04f939670f1fd
+    .agents/skills/contributing/SKILL.md: sha256:6bc1eb8d254034c9fc54db8cdfbc974f26fc1a8a0c31865e2b2b8c3dd149c5c7
+    .agents/skills/contributing/commands.md: sha256:00eaf754483882fb3b8c75cd2916a2f90c09d12d919423f91d094e49c9121d06
     .claude/skills/contributing/LICENSE: sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
-    .claude/skills/contributing/SKILL.md: sha256:566641029e6dd0f76b24c1dd1ddbf48bae2d170287107bd727e04f939670f1fd
-  content_hash: sha256:8fc4ac8961bcd11ed60dd6fcadf72ab8cb61421c1cc09290707505f42ca5504a
+    .claude/skills/contributing/SKILL.md: sha256:6bc1eb8d254034c9fc54db8cdfbc974f26fc1a8a0c31865e2b2b8c3dd149c5c7
+    .claude/skills/contributing/commands.md: sha256:00eaf754483882fb3b8c75cd2916a2f90c09d12d919423f91d094e49c9121d06
+  content_hash: sha256:dfa0e37c864e70acfc5e6586bead5999c2f454b8294d75811e98c2ce2af5ba9e
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -684,7 +688,16 @@ deployments:
   owners:
   - vocdoni/skills/plugins/vocdoni-contributing/skills/contributing
   active_owner: vocdoni/skills/plugins/vocdoni-contributing/skills/contributing
-  content_hash: sha256:566641029e6dd0f76b24c1dd1ddbf48bae2d170287107bd727e04f939670f1fd
+  content_hash: sha256:6bc1eb8d254034c9fc54db8cdfbc974f26fc1a8a0c31865e2b2b8c3dd149c5c7
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/contributing/commands.md
+  runtime: null
+  scope: user
+  owners:
+  - vocdoni/skills/plugins/vocdoni-contributing/skills/contributing
+  active_owner: vocdoni/skills/plugins/vocdoni-contributing/skills/contributing
+  content_hash: sha256:00eaf754483882fb3b8c75cd2916a2f90c09d12d919423f91d094e49c9121d06
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/create-readme
@@ -1440,7 +1453,16 @@ deployments:
   owners:
   - vocdoni/skills/plugins/vocdoni-contributing/skills/contributing
   active_owner: vocdoni/skills/plugins/vocdoni-contributing/skills/contributing
-  content_hash: sha256:566641029e6dd0f76b24c1dd1ddbf48bae2d170287107bd727e04f939670f1fd
+  content_hash: sha256:6bc1eb8d254034c9fc54db8cdfbc974f26fc1a8a0c31865e2b2b8c3dd149c5c7
+- kind: project-relative
+  target: claude
+  value: .claude/skills/contributing/commands.md
+  runtime: null
+  scope: user
+  owners:
+  - vocdoni/skills/plugins/vocdoni-contributing/skills/contributing
+  active_owner: vocdoni/skills/plugins/vocdoni-contributing/skills/contributing
+  content_hash: sha256:00eaf754483882fb3b8c75cd2916a2f90c09d12d919423f91d094e49c9121d06
 - kind: project-relative
   target: claude
   value: .claude/skills/create-readme
